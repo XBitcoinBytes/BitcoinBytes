@@ -149,7 +149,7 @@ function RankedCard({ result, rank, isWinner }: { result: RankedResult; rank: nu
           <div className="bg-black/20 rounded-lg p-3">
             <div className="text-xs text-white/60 mb-1">Best Ask</div>
             <div className="font-mono text-white text-sm leading-tight">{formatUsd(result.bestAsk)}</div>
-            <div className="text-xs text-white/60 mt-0.5">mid-market ref</div>
+            <div className="text-xs text-white/60 mt-0.5">lowest sell offer</div>
           </div>
         </div>
 
