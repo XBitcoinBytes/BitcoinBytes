@@ -4,7 +4,7 @@
  * When a rate is re-checked, update the rate AND FEES_CHECKED_ON together.
  */
 
-export const FEES_CHECKED_ON = '2026-11-22';
+export const FEES_CHECKED_ON = '2026-12-18';
 
 /** After this many days without a re-check, no "lowest cost" badge is shown. */
 export const FEE_STALE_AFTER_DAYS = 30;
@@ -41,8 +41,8 @@ export const PUBLISHED_FEES: Record<PublishedFee['providerId'], PublishedFee> = 
   cryptodotcom: {
     providerId: 'cryptodotcom',
     providerName: 'Crypto.com Exchange',
-    takerRate: 0.005,
-    tier: 'Crypto.com Exchange US Level 1 (<$10K 30-day volume), no CRO balance',
+    takerRate: 0.0012,
+    tier: 'Crypto.com Exchange Level 1 (<$100K 30-day volume), no CRO balance',
     sourceUrl: 'https://crypto.com/exchange-pro/en-US/document/fees-limits',
     sourceLabel: 'crypto.com Exchange US fees & limits',
   },
@@ -65,7 +65,7 @@ export const PUBLISHED_FEES: Record<PublishedFee['providerId'], PublishedFee> = 
  * When a note is re-checked, update the text AND UNRANKED_NOTES_CHECKED_ON together.
  * After FEE_STALE_AFTER_DAYS without a re-check, the note text is hidden (see unrankedFeeNote()).
  */
-export const UNRANKED_NOTES_CHECKED_ON = '2026-11-25';
+export const UNRANKED_NOTES_CHECKED_ON = '2026-12-18';
 
 export type UnrankedProviderId = 'coinbase' | 'strike' | 'river' | 'cashapp' | 'robinhood' | 'swan';
 

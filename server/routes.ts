@@ -53,6 +53,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Apply enterprise-grade security and performance middleware
   app.use(compression()); // Gzip compression for 30% faster responses
   app.use(securityConfig); // Security headers
+  // Permissions-Policy: opt out of browser features the site never uses (same as mortgageeval.com).
+  app.use((_req, res, next) => {
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()");
+    next();
+  });
   app.use(requestLogger); // Request logging
   app.use(monitoringMiddleware); // Performance monitoring
   

@@ -34,18 +34,18 @@ import { runComparison } from '../engine.js';
 afterEach(() => vi.useRealTimers());
 
 describe('published fee schedule', () => {
-  it('matches the official entry-tier taker rates checked on 2026-11-22', () => {
-    expect(FEES_CHECKED_ON).toBe('2026-11-22');
+  it('matches the official entry-tier taker rates checked on 2026-12-18', () => {
+    expect(FEES_CHECKED_ON).toBe('2026-12-18');
     expect(PUBLISHED_FEES.binanceus.takerRate).toBe(0.0002);   // binance.us/fees
     expect(PUBLISHED_FEES.kraken.takerRate).toBe(0.008);       // kraken.com/pro/fees Tier 1
-    expect(PUBLISHED_FEES.cryptodotcom.takerRate).toBe(0.005); // Exchange US Level 1
+    expect(PUBLISHED_FEES.cryptodotcom.takerRate).toBe(0.0012); // Exchange Level 1, official fees page re-checked 2026-12-18
     expect(PUBLISHED_FEES.coinbaseadvanced.takerRate).toBe(0.009); // Coinbase Advanced US entry tier
   });
 
   it('every fee has an https official source URL and a citation with the checked date', () => {
     for (const f of Object.values(PUBLISHED_FEES)) {
       expect(f.sourceUrl).toMatch(/^https:\/\//);
-      expect(feeSourceCitation(f)).toContain('Nov 22, 2026');
+      expect(feeSourceCitation(f)).toContain('Dec 18, 2026');
     }
   });
 
@@ -78,7 +78,7 @@ describe('engine fee-staleness guard', () => {
 
   it('withholds the winner badge once fees are older than the threshold', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date('2027-01-15T12:00:00Z'));
+    vi.setSystemTime(new Date('2027-02-15T12:00:00Z')); // >30 days after FEES_CHECKED_ON (2026-12-18)
     const r = await runComparison(100);
     expect(r.feesStale).toBe(true);
     expect(r.hasWinner).toBe(false);

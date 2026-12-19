@@ -173,5 +173,5 @@ export const RESOURCES: Resource[] = [
   { title: 'Bitcoin.org: Getting started', author: 'Bitcoin.org', url: 'https://bitcoin.org/en/getting-started', note: 'Community-maintained introduction and wallet guide.' },
   { title: 'Mastering Bitcoin', author: 'Andreas M. Antonopoulos & David A. Harding', url: 'https://github.com/bitcoinbook/bitcoinbook', note: 'Free, open-source technical book.' },
   { title: 'Learn Me a Bitcoin', author: 'Greg Walker', url: 'https://learnmeabitcoin.com/', note: 'Visual, beginner-friendly technical explanations.' },
-  { title: 'Investor alerts on crypto assets', author: 'U.S. SEC / Investor.gov', url: 'https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/investor-alert-0', note: 'Official guidance on scams and risks.' },
+  { title: 'Crypto assets: investor alerts and bulletins', author: 'U.S. SEC / Investor.gov', url: 'https://www.investor.gov/additional-resources/spotlight/crypto-assets', note: 'Official guidance on scams and risks.' },
 ];

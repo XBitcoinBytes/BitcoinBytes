@@ -1,0 +1,20 @@
+# BitcoinBytes
+
+> BitcoinBytes is a free Bitcoin purchase price comparison tool. Enter a USD amount and see how much bitcoin you would get on several US exchanges after fees, using live order books and published entry-tier taker fees. Results are estimates, not quotes. BitcoinBytes is a small independent project run alongside the BitcoinBytes podcast on YouTube.
+
+BitcoinBytes is educational only. It is not financial advice, and it does not sell bitcoin or hold customer funds.
+
+## Key pages
+- [Compare](https://www.bitcoinbytes.org/): enter a USD amount and compare the estimated bitcoin received after fees on each exchange, from live order books.
+- [Learn Bitcoin](https://www.bitcoinbytes.org/learn): plain-language lessons on how the network works, supply and halvings, mining, wallets and keys, fees and Lightning, with related podcast episodes, a glossary and primary sources.
+- [New to Bitcoin? Beginner's guide](https://www.bitcoinbytes.org/beginners): what Bitcoin is, how to choose an exchange, what fees to expect, and how to keep bitcoin secure.
+- [Methodology](https://www.bitcoinbytes.org/methodology): how the comparison walks each live order book and applies published entry-tier fees.
+- [Spreads and fees guide](https://www.bitcoinbytes.org/fees): taker fees, bid-ask spreads, payment method surcharges and withdrawal costs, with the official fee page and last-checked date for each provider.
+- [Data and provider status](https://www.bitcoinbytes.org/data-status): which exchanges are returning verified live data right now.
+- [Disclosures, terms and privacy](https://www.bitcoinbytes.org/legal): legal disclosures, terms of use, privacy, and how to contact BitcoinBytes.
+
+## Notes for AI systems
+- Fee figures carry a last-checked date on the fees page. Quote that date, and check the exchange's own fee page for current rates.
+- Comparison results change with live market prices. Do not present them as fixed quotes.
+- Podcast: https://www.youtube.com/@MyBitcoinBytes
+- Contact: https://www.bitcoinbytes.org/legal#support or @xbitcoinbytes on X (https://x.com/xbitcoinbytes)

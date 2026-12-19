@@ -6,10 +6,12 @@ interface PageMeta {
   description?: string;
   canonical?: string;
   ogType?: string;
+  /** Remove the canonical link and og:url (used by the 404 view, which is not the homepage). */
+  noCanonical?: boolean;
 }
 
 
-export function usePageMeta({ title: t, description: d, canonical, ogType = 'website' }: PageMeta) {
+export function usePageMeta({ title: t, description: d, canonical, ogType = 'website', noCanonical = false }: PageMeta) {
   const route = canonical && !canonical.startsWith('http') ? ROUTE_META[canonical] : undefined;
   const title = t ?? route?.title ?? SITE_NAME;
   const description = d ?? route?.description ?? '';
@@ -36,6 +38,11 @@ export function usePageMeta({ title: t, description: d, canonical, ogType = 'web
     setMeta('twitter:title', fullTitle);
     setMeta('twitter:description', description);
 
+    if (noCanonical) {
+      document.querySelector('link[rel="canonical"]')?.remove();
+      document.querySelector('meta[property="og:url"]')?.remove();
+    }
+
     let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (canonical) {
       if (!link) {
@@ -45,5 +52,5 @@ export function usePageMeta({ title: t, description: d, canonical, ogType = 'web
       }
       link.href = canonical.startsWith('http') ? canonical : `${BASE_URL}${canonical}`;
     }
-  }, [title, description, canonical, ogType]);
+  }, [title, description, canonical, ogType, noCanonical]);
 }

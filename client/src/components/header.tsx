@@ -17,6 +17,14 @@ export function Header() {
   const [location] = useLocation();
 
   return (
+    <>
+    {/* Skip link: hidden until it receives keyboard focus (matches mortgageeval.com). */}
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-lg focus:bg-[#f7931a] focus:px-4 focus:py-2 focus:font-semibold focus:text-black focus:outline-none focus:ring-2 focus:ring-white"
+    >
+      Skip to content
+    </a>
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/8 bg-[#0a0a12]/90 backdrop-blur-md">
       <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
         {/* Logo */}
@@ -114,6 +122,7 @@ export function Header() {
         </nav>
       )}
     </header>
+    </>
   );
 }
 

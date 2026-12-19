@@ -32,6 +32,20 @@ export function serveStatic(app: Express) {
       fallthrough: false,
     }),
   );
+  // The built shell lives at dist/public/index.html. Without this, a request for /index.html
+  // would be served by express.static as a 200 with the base (homepage) metadata, even though
+  // the app renders "Page not found" there. Answer it with the same 404 as any unknown path.
+  const shell = fs.readFileSync(path.resolve(distPath, "index.html"), "utf8");
+  const rendered = new Map<string, string>();
+  const sendShell = (res: express.Response, known: boolean, key: string) => {
+    res.setHeader("Cache-Control", "no-cache");
+    res.status(known ? 200 : 404);
+    let html = rendered.get(key);
+    if (!html) { html = renderShell(shell, key); rendered.set(key, html); }
+    res.type("html").send(html);
+  };
+  app.get("/index.html", (_req, res) => sendShell(res, false, "404"));
+
   app.use(express.static(distPath, { maxAge: "1h", index: false }));
 
   // Unknown API routes get a JSON 404 instead of the SPA shell.
@@ -41,16 +55,9 @@ export function serveStatic(app: Express) {
 
   // SPA fallback. Unknown paths still get the app (it renders the branded 404 page) but with a
   // real 404 status so search engines don't index soft 404s.
-  const shell = fs.readFileSync(path.resolve(distPath, "index.html"), "utf8");
-  const rendered = new Map<string, string>();
   app.use("*", (req, res) => {
-    res.setHeader("Cache-Control", "no-cache");
     const known = isClientRoute(req.originalUrl);
-    res.status(known ? 200 : 404);
-    const key = known ? normalizePath(req.originalUrl) : "404";
-    let html = rendered.get(key);
-    if (!html) { html = renderShell(shell, key); rendered.set(key, html); }
-    res.type("html").send(html);
+    sendShell(res, known, known ? normalizePath(req.originalUrl) : "404");
   });
 }
 
@@ -77,9 +84,15 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 export function renderShell(shell: string, routeKey: string): string {
   const meta = ROUTE_META[routeKey];
   if (!meta) {
+    const notFoundTitle = "Page not found | BitcoinBytes";
     return shell
-      .replace(/<title>[\s\S]*?<\/title>/, "<title>Page not found | BitcoinBytes</title>")
-      .replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex" />');
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${notFoundTitle}</title>`)
+      .replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex" />')
+      .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${notFoundTitle}" />`)
+      .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${notFoundTitle}" />`)
+      // A missing page is not the homepage: drop the homepage canonical and og:url.
+      .replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, "")
+      .replace(/\s*<meta property="og:url" content="[^"]*"\s*\/?>/, "");
   }
   const title = esc(fullTitle(meta.title));
   const desc = esc(meta.description);

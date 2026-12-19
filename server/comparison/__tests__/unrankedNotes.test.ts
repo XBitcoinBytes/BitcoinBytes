@@ -13,8 +13,8 @@ const day = 86_400_000;
 const checked = Date.parse(`${UNRANKED_NOTES_CHECKED_ON}T00:00:00Z`);
 
 describe('unranked fee notes (step 5 re-check)', () => {
-  it('were re-checked on 2026-11-25 and cite an official https page', () => {
-    expect(UNRANKED_NOTES_CHECKED_ON).toBe('2026-11-25');
+  it('were re-checked on 2026-12-18 and cite an official https page', () => {
+    expect(UNRANKED_NOTES_CHECKED_ON).toBe('2026-12-18');
     for (const n of Object.values(UNRANKED_FEE_NOTES)) {
       expect(n.sourceUrl).toMatch(/^https:\/\//);
       expect(n.summary.length).toBeGreaterThan(30);
@@ -36,7 +36,7 @@ describe('unranked fee notes (step 5 re-check)', () => {
   it('show the note with its checked date while fresh', () => {
     const n = unrankedFeeNote('river', checked + 3 * day);
     expect(n.stale).toBe(false);
-    expect(n.text).toContain('Checked Nov 25, 2026.');
+    expect(n.text).toContain('Checked Dec 18, 2026.');
     expect(n.sourceUrl).toBe(UNRANKED_FEE_NOTES.river.sourceUrl);
   });
 
