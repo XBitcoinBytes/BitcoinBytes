@@ -175,3 +175,27 @@ export function parseCoinbaseAdvancedBook(raw: unknown): OrderBookLevel[] {
     .filter((l) => Number.isFinite(l.price) && Number.isFinite(l.quantity) && l.price > 0 && l.quantity > 0)
     .sort((a, b) => a.price - b.price); // lowest ask first, as walkOrderBook expects
 }
+
+/** Parse a raw Bitstamp v2 order book response */
+export function parseBitstampBook(raw: unknown): OrderBookLevel[] {
+  // Bitstamp: { timestamp, microtimestamp, bids: [["price","qty"],...], asks: [...] }
+  const asks: unknown = (raw as any)?.asks;
+  if (!Array.isArray(asks)) throw new Error('Bitstamp: missing asks array');
+  return asks
+    .map((row: any) => ({ price: parseFloat(String(row?.[0])), quantity: parseFloat(String(row?.[1])) }))
+    .filter((l) => Number.isFinite(l.price) && Number.isFinite(l.quantity) && l.price > 0 && l.quantity > 0)
+    .sort((a, b) => a.price - b.price);
+}
+
+/** Parse a raw OKX US v5 order book response (BTC-USDC; USDC treated as 1 USD) */
+export function parseOkxBook(raw: unknown): OrderBookLevel[] {
+  // OKX: { code: "0", data: [{ asks: [["price","size","deprecated","orders"],...], bids: [...], ts }] }
+  const r = raw as any;
+  if (r?.code !== undefined && String(r.code) !== '0') throw new Error(`OKX US API error code: ${r.code}`);
+  const asks: unknown = Array.isArray(r?.data) ? r.data[0]?.asks : undefined;
+  if (!Array.isArray(asks)) throw new Error('OKX US: missing asks array');
+  return asks
+    .map((row: any) => ({ price: parseFloat(String(row?.[0])), quantity: parseFloat(String(row?.[1])) }))
+    .filter((l) => Number.isFinite(l.price) && Number.isFinite(l.quantity) && l.price > 0 && l.quantity > 0)
+    .sort((a, b) => a.price - b.price);
+}

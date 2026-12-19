@@ -108,7 +108,7 @@ export default function DataStatus() {
             </p>
             {/* Placeholder cards reserve the list's height so the page doesn't jump when results land. */}
             <div className="space-y-3 mb-10" aria-hidden="true">
-              {Array.from({ length: 9 }).map((_, i) => (
+              {Array.from({ length: 12 }).map((_, i) => (
                 <div key={i} className="h-[104px] bg-white/3 border border-white/8 rounded-xl animate-pulse" />
               ))}
             </div>
@@ -158,8 +158,8 @@ export default function DataStatus() {
           <h2 className="text-lg font-semibold text-white mb-4">About our data sources</h2>
           <div className="space-y-4 text-sm text-white/55 leading-relaxed">
             <p>
-              <strong className="text-white">Ranked providers</strong> (Kraken, Crypto.com Exchange,
-              Binance.US, Coinbase Advanced) supply live order-book data via their public REST APIs. Order books are
+              <strong className="text-white">Ranked providers</strong> (Binance.US, Bitstamp, OKX US on the BTC-USDC pair,
+              Crypto.com Exchange, Kraken, Coinbase Advanced) supply live order-book data via their public REST APIs. Order books are
               cached for up to 90 seconds per provider to limit API load.
             </p>
             <p>

@@ -10,7 +10,7 @@ export const FEES_CHECKED_ON = '2026-12-18';
 export const FEE_STALE_AFTER_DAYS = 30;
 
 export interface PublishedFee {
-  providerId: 'kraken' | 'binanceus' | 'cryptodotcom' | 'coinbaseadvanced';
+  providerId: 'kraken' | 'binanceus' | 'cryptodotcom' | 'coinbaseadvanced' | 'bitstamp' | 'okxus';
   providerName: string;
   /** Decimal taker rate, e.g. 0.008 = 0.80% */
   takerRate: number;
@@ -55,6 +55,22 @@ export const PUBLISHED_FEES: Record<PublishedFee['providerId'], PublishedFee> = 
     tier: 'US spot entry tier ($0+ 30-day volume), effective Sep 16, 2026',
     sourceUrl: 'https://www.coinbase.com/blog/were-lowering-fees-for-many-active-traders-on-coinbase-advanced',
     sourceLabel: 'coinbase.com fee announcement',
+  },
+  bitstamp: {
+    providerId: 'bitstamp',
+    providerName: 'Bitstamp',
+    takerRate: 0.004,
+    tier: 'Bitstamp standard taker rate (<$10K 30-day USD volume), available US nationwide incl. New York',
+    sourceUrl: 'https://www.bitstamp.net/fee-schedule/',
+    sourceLabel: 'bitstamp.net/fee-schedule',
+  },
+  okxus: {
+    providerId: 'okxus',
+    providerName: 'OKX US (BTC-USDC)',
+    takerRate: 0.0035,
+    tier: 'OKX US regular user spot taker rate (0 to $100K 30-day volume); priced on the BTC-USDC pair because OKX US has no BTC-USD pair; not available in New York',
+    sourceUrl: 'https://www.okx.com/en-us/fees',
+    sourceLabel: 'okx.com/en-us/fees',
   },
 };
 

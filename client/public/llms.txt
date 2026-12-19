@@ -1,6 +1,6 @@
 # BitcoinBytes
 
-> BitcoinBytes is a free Bitcoin purchase price comparison tool. Enter a USD amount and see how much bitcoin you would get on several US exchanges after fees, using live order books and published entry-tier taker fees. Results are estimates, not quotes. BitcoinBytes is a small independent project run alongside the BitcoinBytes podcast on YouTube.
+> BitcoinBytes is a free Bitcoin purchase price comparison tool. Enter a USD amount and see how much bitcoin you would get on several US exchanges after fees, using live order books and published entry-tier taker fees. The ranked exchanges are Binance.US, Bitstamp, OKX US (priced on its BTC-USDC pair, because OKX US has no BTC-USD pair; not available in New York), Crypto.com Exchange, Kraken and Coinbase Advanced. Results are estimates, not quotes. BitcoinBytes is a small independent project run alongside the BitcoinBytes podcast on YouTube.
 
 BitcoinBytes is educational only. It is not financial advice, and it does not sell bitcoin or hold customer funds.
 

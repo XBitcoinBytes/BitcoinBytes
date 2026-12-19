@@ -22,6 +22,8 @@ vi.mock('../providers/kraken.js', () => ({ krakenAdapter: { providerId: 'kraken'
 vi.mock('../providers/binanceus.js', () => ({ binanceUsAdapter: { providerId: 'binanceus', getQuote: async () => ranked('binanceus', 0.00169184) } }));
 vi.mock('../providers/cryptodotcom.js', () => ({ cryptoDotComAdapter: { providerId: 'cryptodotcom', getQuote: async () => ranked('cryptodotcom', 0.00168403) } }));
 vi.mock('../providers/coinbaseadvanced.js', () => ({ coinbaseAdvancedAdapter: { providerId: 'coinbaseadvanced', getQuote: async () => ranked('coinbaseadvanced', 0.00167100) } }));
+vi.mock('../providers/bitstamp.js', () => ({ bitstampAdapter: { providerId: 'bitstamp', getQuote: async () => ranked('bitstamp', 0.00168000) } }));
+vi.mock('../providers/okxus.js', () => ({ okxusAdapter: { providerId: 'okxus', getQuote: async () => ranked('okxus', 0.00168200) } }));
 vi.mock('../providers/coinbase.js', () => ({ coinbaseAdapter: unranked('coinbase') }));
 vi.mock('../providers/strike.js', () => ({ strikeAdapter: unranked('strike') }));
 vi.mock('../providers/river.js', () => ({ riverAdapter: unranked('river') }));
@@ -40,6 +42,8 @@ describe('published fee schedule', () => {
     expect(PUBLISHED_FEES.kraken.takerRate).toBe(0.008);       // kraken.com/pro/fees Tier 1
     expect(PUBLISHED_FEES.cryptodotcom.takerRate).toBe(0.0012); // Exchange Level 1, official fees page re-checked 2026-12-18
     expect(PUBLISHED_FEES.coinbaseadvanced.takerRate).toBe(0.009); // Coinbase Advanced US entry tier
+    expect(PUBLISHED_FEES.bitstamp.takerRate).toBe(0.004);      // Bitstamp standard taker, <$10K
+    expect(PUBLISHED_FEES.okxus.takerRate).toBe(0.0035);       // OKX US regular user spot taker
   });
 
   it('every fee has an https official source URL and a citation with the checked date', () => {
@@ -73,7 +77,7 @@ describe('engine fee-staleness guard', () => {
     expect(r.feesCheckedOn).toBe(FEES_CHECKED_ON);
     expect(r.hasWinner).toBe(true);
     expect(r.ranked[0].providerId).toBe('binanceus');
-    expect(r.ranked.map((x) => x.providerId)).toEqual(['binanceus', 'cryptodotcom', 'kraken', 'coinbaseadvanced']);
+    expect(r.ranked.map((x) => x.providerId)).toEqual(['binanceus', 'cryptodotcom', 'okxus', 'bitstamp', 'kraken', 'coinbaseadvanced']);
   });
 
   it('withholds the winner badge once fees are older than the threshold', async () => {
@@ -82,7 +86,7 @@ describe('engine fee-staleness guard', () => {
     const r = await runComparison(100);
     expect(r.feesStale).toBe(true);
     expect(r.hasWinner).toBe(false);
-    expect(r.ranked.length).toBe(4); // results still shown for reference
+    expect(r.ranked.length).toBe(6); // results still shown for reference
   });
 });
 

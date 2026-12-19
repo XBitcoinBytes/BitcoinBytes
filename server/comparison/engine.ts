@@ -31,6 +31,8 @@ import { krakenAdapter } from './providers/kraken.js';
 import { binanceUsAdapter } from './providers/binanceus.js';
 import { cryptoDotComAdapter } from './providers/cryptodotcom.js';
 import { coinbaseAdvancedAdapter } from './providers/coinbaseadvanced.js';
+import { bitstampAdapter } from './providers/bitstamp.js';
+import { okxusAdapter } from './providers/okxus.js';
 import { coinbaseAdapter } from './providers/coinbase.js';
 import { strikeAdapter } from './providers/strike.js';
 import { riverAdapter } from './providers/river.js';
@@ -47,6 +49,8 @@ const ADAPTERS: ProviderAdapter[] = [
   cryptoDotComAdapter,
   binanceUsAdapter,
   coinbaseAdvancedAdapter,
+  bitstampAdapter,
+  okxusAdapter,
   coinbaseAdapter,
   strikeAdapter,
   riverAdapter,
