@@ -46,6 +46,28 @@ export function serveStatic(app: Express) {
   };
   app.get("/index.html", (_req, res) => sendShell(res, false, "404"));
 
+  // Trailing-slash URLs (/learn/, /fees/, ...) permanently redirect to the slash-free path,
+  // matching mortgageeval.com. /prices/ is excluded so it keeps its own 301 to the homepage.
+  app.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    const p = req.path;
+    if (p.length > 1 && p.endsWith("/") && !p.startsWith("/api") && !p.startsWith("/assets")) {
+      const stripped = p.replace(/\/+$/, "") || "/";
+      if (stripped.toLowerCase() === "/prices") return next();
+      const q = req.originalUrl.indexOf("?");
+      res.setHeader("Cache-Control", "no-cache");
+      return res.redirect(308, stripped + (q >= 0 ? req.originalUrl.slice(q) : ""));
+    }
+    next();
+  });
+
+  // The archived /prices page is orphaned (unlinked, not in the sitemap). The homepage is the
+  // price comparison, so permanently redirect /prices and /prices/ there.
+  app.get(["/prices", "/prices/"], (_req, res) => {
+    res.setHeader("Cache-Control", "no-cache");
+    res.redirect(301, "/");
+  });
+
   app.use(express.static(distPath, { maxAge: "1h", index: false }));
 
   // Unknown API routes get a JSON 404 instead of the SPA shell.

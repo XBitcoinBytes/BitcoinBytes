@@ -13,7 +13,7 @@
 import type { ProviderAdapter, ProviderResult, UnrankedResult } from '../types.js';
 import { unrankedFeeNote } from '../../../shared/feeSchedule.js';
 
-const PURCHASE_URL = 'https://robinhood.com/crypto/BTC';
+const PURCHASE_URL = 'https://robinhood.com/us/en/crypto/BTC/';
 
 export const robinhoodAdapter: ProviderAdapter = {
   id: 'robinhood',

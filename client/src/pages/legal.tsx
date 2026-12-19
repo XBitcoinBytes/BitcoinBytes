@@ -135,7 +135,7 @@ export default function Legal() {
             to report a data error, contact us on X (Twitter):
           </p>
           <a
-            href="https://twitter.com/xbitcoinbytes"
+            href="https://x.com/xbitcoinbytes"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-white/5 border border-white/10 hover:border-[#f7931a]/40 rounded-xl px-4 py-3 text-white/70 hover:text-white transition-colors text-sm"

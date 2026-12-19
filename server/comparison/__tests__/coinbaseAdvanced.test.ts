@@ -53,7 +53,7 @@ describe('Coinbase Advanced pricing', () => {
     expect(r.state).toBe('live');
     expect(r.takerFeeRate).toBe(0.009);
     expect(r.feeRateSourceUrl).toBe(PUBLISHED_FEES.coinbaseadvanced.sourceUrl);
-    expect(r.providerUrl).toBe('https://www.coinbase.com/advanced-trade/spot/BTC-USD');
+    expect(r.providerUrl).toBe('https://www.coinbase.com/advanced-markets');
     expect(r.providerUrl).not.toMatch(/[?&](ref|referral|affiliate|utm_)/i);
   });
 });
@@ -66,7 +66,7 @@ describe('Visit-site links point at the order-book products we price', async () 
     [krakenAdapter.purchaseUrl, 'https://pro.kraken.com/app/trade/btc-usd'],
     [binanceUsAdapter.purchaseUrl, 'https://www.binance.us/spot-trade/btc_usd'],
     [cryptoDotComAdapter.purchaseUrl, 'https://crypto.com/exchange-pro/en-US/trade/BTC_USD'],
-    [coinbaseAdvancedAdapter.purchaseUrl, 'https://www.coinbase.com/advanced-trade/spot/BTC-USD'],
+    [coinbaseAdvancedAdapter.purchaseUrl, 'https://www.coinbase.com/advanced-markets'],
   ])('%s', (actual, expected) => {
     expect(actual).toBe(expected);
     expect(actual).not.toMatch(/buy-crypto|buy-sell-crypto|[?&](ref|referral|affiliate|utm_)/i);

@@ -19,7 +19,7 @@ const TAKER_FEE_RATE = PUBLISHED_FEES.coinbaseadvanced.takerRate; // see shared/
 const FEE_RATE_SOURCE = feeSourceCitation(PUBLISHED_FEES.coinbaseadvanced);
 const ORDER_BOOK_SOURCE = 'Coinbase Advanced Trade public API /market/product_book endpoint';
 // Order-book trading page for the market we price (not the instant-buy flow, which is priced differently)
-const PURCHASE_URL = 'https://www.coinbase.com/advanced-trade/spot/BTC-USD';
+const PURCHASE_URL = 'https://www.coinbase.com/advanced-markets';
 
 interface CacheEntry {
   raw: unknown;

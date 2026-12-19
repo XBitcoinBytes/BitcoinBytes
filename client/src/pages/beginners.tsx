@@ -158,8 +158,8 @@ export default function Beginners() {
           <ul className="space-y-2">
             {[
               { href: 'https://bitcoin.org/bitcoin.pdf', label: 'Bitcoin whitepaper (Satoshi Nakamoto, 2008)' },
-              { href: 'https://www.irs.gov/businesses/small-businesses-self-employed/digital-assets', label: 'IRS guidance on digital assets' },
-              { href: 'https://www.consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams', label: 'FTC: Cryptocurrency scam guide' },
+              { href: 'https://www.irs.gov/filing/digital-assets', label: 'IRS guidance on digital assets' },
+              { href: 'https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams', label: 'FTC: Cryptocurrency scam guide' },
             ].map(({ href, label }) => (
               <li key={href}>
                 <a
